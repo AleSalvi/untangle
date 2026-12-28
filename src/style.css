@@ -112,11 +112,9 @@ article.wrap { max-width: 46rem }
   .signature { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; font-size: 1.05rem }
   .signature img { width: 7rem; margin: 0 }
 }
-@media (width < 52rem) {
-  #ways .columns > div { display: grid; grid-template-columns: 2.25rem 1fr; align-items: center; gap: .75rem }
-  #ways .columns :is(img,h3) { margin: 0 }
-  #ways .columns p { grid-column: 1 / -1 }
-}
+#ways .columns > div { display: grid; grid-template-columns: 2.25rem 1fr; align-items: center; gap: .75rem }
+#ways .columns :is(img,h3) { margin: 0 }
+#ways .columns p { grid-column: 1 / -1; align-self: start }
 @media (min-width: 52rem) {
   .split { grid-template-columns: 1fr 1fr; gap: 8% }
   .hero { grid-template-columns: 53fr 47fr; gap: 1% }
@@ -126,7 +124,7 @@ article.wrap { max-width: 46rem }
   .comparison > div { display: grid; grid-row: span 4; grid-template-rows: subgrid }
   .comparison ol { display: grid; grid-row: span 3; grid-template-rows: subgrid }
   .columns { grid-template-columns: repeat(3,1fr); gap: 0 4% }
-  .columns > div { padding-top: 2rem; display: grid; grid-template-rows: subgrid; grid-row: span 3 }
+  .columns > div { padding-top: 2rem; display: grid; grid-template-rows: subgrid; grid-row: span 2 }
   #services .columns > div { grid-row: span 4 }
   .columns img { margin-bottom: 1.5rem }
   form { display: grid; column-gap: 1rem; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start }

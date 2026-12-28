@@ -44,7 +44,7 @@ a:hover { text-decoration: underline; text-underline-offset: .23em }
 .skip { position: absolute; left: 5%; top: -10rem; padding: .6rem; background: white; z-index: 5 }
 .skip:focus { top: 1rem }
 header { min-height: clamp(4.5rem,7vw,5.75rem); border-bottom: 1px solid #103f4038; font: 550 1rem Source,sans-serif }
-.brand { width: clamp(7.6rem,13vw,10rem) }
+.brand { width: clamp(9rem, 40vw, 12rem); height: auto }
 .desktop { display: none }
 summary { cursor: pointer; list-style: none }
 summary::-webkit-details-marker { display: none }
@@ -68,7 +68,7 @@ h1 { font-size: clamp(3rem, 9vw, 6rem) }
 .hero .kicker { font-size: .8rem; letter-spacing: .1em; margin-bottom: 1.25rem }
 em { color: var(--color-clay); font-weight: 440 }
 .lead { margin: 1.4rem 0 .85rem; max-width: 46ch; font-size: clamp(1.15rem,1.58vw,1.4rem); line-height: 1.45; text-wrap: pretty }
-.lead img { display: inline-block; width: 3.75em; height: auto; vertical-align: -.3em }
+.lead img { display: inline-block; width: 4.8em; height: auto; vertical-align: -.32em }
 .lead em { font-family: SourceSerif, Georgia, serif }
 .outcome { max-width: 46ch; font-weight: 600; margin-bottom: 1.9rem }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.6rem; font-size: 1.05rem; font-weight: 600 }

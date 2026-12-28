@@ -35,18 +35,18 @@ const links = Object.entries(t.nav);
     {Object.keys(languages).map(code => <link rel="alternate" hreflang={code} href={url(path(code))} />)}
     <link rel="alternate" hreflang="x-default" href={url(path('nl'))} />
     <link rel="sitemap" href={`${base}sitemap-index.xml`} />
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-    <link rel="apple-touch-icon" href={`${base}brand/apple-touch-icon.png`} />
+    <link rel="icon" href={`${base}favicon.svg?v=2`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}brand/apple-touch-icon.png?v=2`} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url(path(lang))} />
-    <meta property="og:image" content={url(`${base}brand/social.png`)} />
+    <meta property="og:image" content={url(`${base}brand/social.png?v=2`)} />
   </head>
   <body id="top">
     <a href="#main" class="skip">{t.skip}</a>
     <header class="wrap flex items-center justify-between gap-4">
-      <a href={home}><img class="brand" src={`${base}brand/logo.svg`} alt="Untangle" width="710" height="202" /></a>
+      <a href={home}><img class="brand" src={`${base}brand/logo.svg?v=2`} alt="Untangle" width="888" height="216" /></a>
       <nav class="desktop">
         {links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}
       </nav>
@@ -85,7 +85,7 @@ const links = Object.entries(t.nav);
     </main>
     <footer class="wrap text-base">
       <div class="footer-line">
-        <a href={home}><img src={`${base}brand/logo.svg`} width="148" height="42" alt="Untangle"/></a>
+        <a href={home}><img class="brand" src={`${base}brand/logo.svg?v=2`} width="888" height="216" alt="Untangle"/></a>
         <a href="#top">{t.top} ↑</a>
       </div>
       <div class="footer-line">

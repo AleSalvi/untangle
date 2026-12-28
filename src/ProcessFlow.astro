@@ -1,0 +1,35 @@
+---
+interface Props { departments: string[]; caption: string }
+const { departments, caption } = Astro.props;
+---
+<figure>
+  <div class="flow">
+    <ul>{departments.map(name => <li>{name}</li>)}</ul>
+    <svg viewBox="0 0 400 320" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 40C141 40 71 278 181 265C284 253 164 41 94 137C41 210 214 228 232 131C251 31 93 20 119 159C140 272 235 208 269 160"/>
+      <path d="M8 120C83 120 100 35 182 87C273 145 150 272 86 206C56 175 106 91 170 154C210 194 246 180 269 160"/>
+      <path d="M8 200C92 200 174 33 207 132C244 241 68 328 94 179C110 90 207 160 269 160"/>
+      <path d="M8 280C110 280 54 103 132 104C216 105 202 263 269 160"/>
+      <g fill="currentColor" stroke="none">
+        {departments.map((_,i) => <circle cx="8" cy={40+i*80} r="6"/>)}
+      </g>
+      <path d="M269 160H390" stroke="var(--color-clay)" stroke-width="5"/>
+      <circle class="end" cx="390" cy="160" r="8" stroke="none" fill="var(--color-clay)"/>
+    </svg>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+  figure { width: 100%; max-width: 35rem; margin-inline: auto }
+  .flow { display: grid; grid-template-columns: minmax(0,max-content) minmax(55%,1fr); gap: .65rem; align-items: stretch }
+  ul { display: grid; grid-template-rows: repeat(4,1fr); align-items: center; text-align: right; font-size: clamp(.95rem,1.35vw,1.125rem); font-weight: 600 }
+  svg {
+    width: 100%; height: 100%; min-height: 11rem;
+    background: radial-gradient(#103f402b 1px, transparent 1.2px) center / 16px 16px;
+  }
+  figcaption { margin: 1.25rem auto 0; font: italic clamp(1.05rem,1.45vw,1.3rem)/1.4 SourceSerif,serif; text-align: center; text-wrap: balance }
+  @media (prefers-reduced-motion: no-preference) {
+    .end { animation: unwind 1s ease-out }
+    @keyframes unwind { from { transform: translateX(-121px) } }
+  }
+</style>

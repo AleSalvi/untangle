@@ -2,73 +2,69 @@
 import type nl from './i18n/nl';
 import { company } from './company';
 import Contact from './Contact.astro';
-import QuoteIllustration from './QuoteIllustration.astro';
+import ProcessFlow from './ProcessFlow.astro';
 interface Props { t: typeof nl }
 const { t } = Astro.props;
-const brand = `${import.meta.env.BASE_URL}brand/`;
+const [prefix, bridge, verb, rest] = t.intro;
 ---
 <section class="hero wrap">
   <div>
-    <p class="kicker">{t.eyebrow} · {company.city}</p>
+    <p class="kicker">{t.eyebrow}</p>
     <h1>{t.headline[0]}<br/><em>{t.headline[1]}</em></h1>
-    <p class="lead">{t.intro}</p>
+    <p class="lead">
+      {prefix} <img src={`${import.meta.env.BASE_URL}brand/logo.svg`} width="710" height="202" alt="Untangle" />{bridge}<em>{verb}</em>{rest}
+    </p>
+    <p class="outcome">{t.outcome}</p>
     <div class="actions">
-      <a class="button" href="#contact">{t.cta}<span aria-hidden="true">↗</span></a>
-      <a href="#example">{t.see} <span aria-hidden="true">↓</span></a>
+      <a class="button" href="#contact">{t.cta}<span aria-hidden="true">↘</span></a>
+      <a href="#services">{t.see} <span aria-hidden="true">↓</span></a>
     </div>
   </div>
-  <div class="drawing"><QuoteIllustration title={t.draftQuote} review={t.review}/></div>
+  <ProcessFlow departments={t.departments} caption={t.flow}/>
 </section>
 <section id="services">
   <div class="wrap block-pad">
     <p class="kicker">{t.nav.services}</p><h2>{t.services}</h2>
-    <div class="columns">
-      {t.offers.map(([title,question,body],i) => (
-        <div>
-          <img src={`${brand}${['observe','develop','simplify'][i]}.svg`} width="42" height="42" alt=""/>
-          <h3>{title}</h3><p class="font-semibold mb-2">{question}</p><p>{body}</p>
-        </div>
+    <ul class="services">
+      {t.offers.map(([title, question, body]) => (
+        <li>
+          <h3>{title}</h3>
+          <div><p class="font-semibold mb-1">{question}</p><p>{body}</p></div>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
-<section id="example" class="dark">
-  <div class="wrap block-pad">
-    <p class="kicker">{t.nav.example}</p>
-    <div class="split mb-10"><h2>{t.example}</h2><p>{t.problem}</p></div>
-    <div class="comparison">
-      {[t.before,t.after].map((heading,i) => (
-        <div><h3>{heading}</h3>
-          <ol>{t.comparison.map(row => <li class="rule"><span aria-hidden="true">{i ? '→' : '–'}</span>{row[i]}</li>)}</ol>
-        </div>
-      ))}
+<section id="process" class="dark">
+  <div class="wrap split block-pad">
+    <div>
+      <p class="kicker">{t.nav.process}</p>
+      <h2>{t.process}</h2>
+      <p>{t.idea}</p>
     </div>
+    <ol class="steps">
+      {t.steps.map(([title, body], i) => (
+        <li><span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></li>
+      ))}
+    </ol>
   </div>
 </section>
 <section id="ways" class="wrap block-pad">
   <p class="kicker">{t.nav.ways}</p><h2>{t.ways}</h2>
-  <div class="columns">
-    {t.options.map(([title, body], i) => (
-      <div>
-        <img width="42" height="42" src={`${brand}${['build','together','learn'][i]}.svg`} alt="" />
-        <h3>{title}</h3><p>{body}</p>
-      </div>
+  <ul class="options">
+    {t.options.map(([title, body]) => (
+      <li><h3>{title}</h3><p>{body}</p></li>
     ))}
-  </div>
+  </ul>
 </section>
-<section id="process" class="wrap split block-pad border-t border-ink/25">
-  <div><p class="kicker">{t.nav.process}</p><h2>{t.process}</h2><p>{t.idea}</p></div>
-  <ol>{t.steps.map(([title, body],i) =>
-    <li class="flex gap-5 mb-7"><span class="number" aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
-</section>
-<section class="why">
+<section id="why">
   <div class="wrap split block-pad">
-    <div><p class="kicker">{t.why}</p><h2>{t.promise}</h2></div>
-    <ul>{t.reasons.map(reason => <li class="rule"><span aria-hidden="true">✓</span>{reason}</li>)}</ul>
+    <div><p class="kicker">{t.nav.why}</p><h2>{t.promise}</h2></div>
+    <ul>{t.reasons.map(reason => <li class="rule">{reason}</li>)}</ul>
   </div>
 </section>
 <section id="faq" class="wrap split block-pad">
-  <h2>{t.nav.faq}</h2>
+  <h2>{t.questions}</h2>
   <div>{t.faq.map(([question, answer]) => <details class="question"><summary>{question}</summary><p>{answer}</p></details>)}</div>
 </section>
 <section id="contact" class="dark">
@@ -76,9 +72,11 @@ const brand = `${import.meta.env.BASE_URL}brand/`;
     <div>
       <p class="kicker">{t.nav.contact}</p><h2>{t.contact}</h2>
       <p class="mb-8">{t.invitation}</p>
-      <a href={`mailto:${company.email}`}>{company.email}</a><br/>
-      <a href={`tel:${company.phone.replaceAll(' ', '')}`}>{company.phone}</a>
-      <p class="signature"><img src={`${brand}logo-reverse.svg`} alt="Untangle" width="148" height="42"/>{t.slogan}</p>
+      <address class="not-italic">
+        <a href={`mailto:${company.email}`}>{company.email}</a><br/>
+        <a href={`tel:${company.phone.replaceAll(' ', '')}`}>{company.phone}</a>
+        <p class="mt-4">{company.city}, {t.country}</p>
+      </address>
     </div>
     <Contact t={t}/>
   </div>

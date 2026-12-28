@@ -112,6 +112,11 @@ article.wrap { max-width: 46rem }
   .signature { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; font-size: 1.05rem }
   .signature img { width: 7rem; margin: 0 }
 }
+@media (width < 52rem) {
+  #ways .columns > div { display: grid; grid-template-columns: 2.25rem 1fr; align-items: center; gap: .75rem }
+  #ways .columns :is(img,h3) { margin: 0 }
+  #ways .columns p { grid-column: 1 / -1 }
+}
 @media (min-width: 52rem) {
   .split { grid-template-columns: 1fr 1fr; gap: 8% }
   .hero { grid-template-columns: 53fr 47fr; gap: 1% }

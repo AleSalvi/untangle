@@ -1,0 +1,71 @@
+import type nl from './nl';
+
+export default {
+  title: 'Untangle — Consulenza IT, software su misura e automazione',
+  description: 'Ti aiutiamo a scegliere e introdurre gli strumenti giusti, collegare i sistemi che usi e automatizzare il lavoro ripetitivo con software su misura e IA.',
+  skip: 'Vai al contenuto', language: 'Lingua', menu: 'Menu', country: 'Paesi Bassi', vat: 'Partita IVA',
+  nav: { services: 'Servizi', example: 'Esempio', ways: 'Collaborazione', process: 'Metodo', faq: 'FAQ', contact: 'Contatti' },
+  eyebrow: 'Consulenza IT e sviluppo', headline: ['Software su misura.', 'Meno burocrazia.'],
+  intro: 'Ti aiutiamo a scegliere e adottare nuovi strumenti, collegare i tuoi sistemi e automatizzare le attività ripetitive, anche con l’IA.',
+  slogan: 'Sciogli i nodi del lavoro.',
+  see: 'Guarda un esempio', draftQuote: 'Bozza di preventivo', review: 'Da verificare',
+  services: 'Come possiamo aiutarti',
+  offers: [
+    ['Consulenza IT', 'Non sai quale strumento scegliere?', 'Confrontiamo le alternative con il tuo team, proviamo quella più adatta su un caso reale e ti affianchiamo nel passaggio.'],
+    ['Software su misura', 'Il gestionale ti costringe a fare giri inutili?', 'Creiamo applicazioni interne e colleghiamo i sistemi esistenti. Per esempio, puoi preparare un’offerta senza ricopiare i dati del cliente.'],
+    ['Automazione e IA', 'Passi ore a leggere email e allegati?', 'Automatizziamo i passaggi ripetitivi. L’IA può estrarre i dati da un documento e segnalare cosa manca. L’ultima parola resta a te.'],
+  ],
+  cta: 'Raccontaci come lavori',
+  problem: 'Un cliente chiede un preventivo via email. I dati sono nel gestionale, i prezzi in un foglio di calcolo. Perché dovresti fare tu da collegamento?',
+  idea: 'Con l’IA è più facile creare software. Capire cosa serve e mantenerlo sicuro è un altro lavoro. Per questo partiamo dal tuo processo, non dalla tecnologia.',
+  promise: 'Non ti lasciamo solo un software. Ti lasciamo la capacità di farlo crescere.',
+  ways: 'Quanto vuoi metterci mano?',
+  options: [
+    ['Lo realizziamo noi', 'Ti consegniamo il software funzionante, il codice sorgente e una guida chiara. Se vuoi, ci occupiamo anche della manutenzione.'],
+    ['Lo realizziamo insieme', 'Affianchiamo il tuo team dal primo schizzo all’ultimo test. Saprai come funziona e perché abbiamo fatto certe scelte.'],
+    ['Ti insegniamo a farlo', 'Ti guidiamo mentre risolvi un problema della tua azienda. Niente corsi generici: quello che impari ti serve subito.'],
+  ],
+  process: 'Da ostacolo a gesto quotidiano',
+  steps: [
+    ['Osserviamo', 'Seguiamo una richiesta reale per capire dove si ferma il lavoro.'],
+    ['Semplifichiamo', 'Eliminiamo i doppioni e decidiamo quali scelte lasciare alle persone.'],
+    ['Sviluppiamo e testiamo', 'Verifichiamo insieme anche le eccezioni, i permessi di accesso e i possibili errori dell’IA.'],
+    ['Passiamo il testimone', 'Facciamo pratica insieme: come modificare il software, provarlo e aggiornarlo in sicurezza.'],
+  ],
+  example: 'Dall’email al preventivo', before: 'Prima', after: 'Con il nuovo strumento',
+  comparison: [
+    ['Cerchi la richiesta e gli allegati tra le email.', 'Trovi la richiesta e gli allegati nello stesso posto.'],
+    ['Ricopi i dati del cliente e cerchi il listino aggiornato.', 'Il software recupera i dati dal gestionale e applica i prezzi del listino aggiornato.'],
+    ['Controlli ogni riga, crei il PDF e lo invii per email.', 'Vedi cosa manca, controlli la bozza e decidi tu quando inviarla.'],
+  ],
+  why: 'Perché Untangle?',
+  reasons: ['Partiamo dal tuo problema, non da un prodotto.', 'Parli direttamente con chi fa il lavoro.', 'Il codice, i dati e la documentazione sono tuoi.', 'L’assistenza è facoltativa, non un vincolo.', 'Se conviene un prodotto già pronto, te lo diciamo.'],
+  faq: [
+    ['Dobbiamo già sapere cosa costruire?', 'No. Raccontaci dove si blocca il lavoro. Capiremo insieme se serve davvero un nuovo software.'],
+    ['Usate sempre l’IA?', 'No. Spesso basta una regola precisa. Se l’IA è utile, concordiamo quali dati può usare e chi verifica il risultato.'],
+    ['Quanto costa?', 'Dipende dal processo, dalle integrazioni e da quanto vuoi fare in autonomia. Prima di iniziare concordiamo cosa consegnare e a quale costo.'],
+    ['Possiamo continuare senza di voi?', 'Sì. Ti consegniamo codice e documentazione e ti mostriamo come verificare le modifiche. Puoi continuare in autonomia o affidarti a qualcun altro.'],
+  ],
+  contact: 'Dove si blocca il lavoro?', invitation: 'Ci basta un esempio: cosa ricevi, quali programmi apri e dove perdi tempo. Non serve una specifica tecnica.',
+  fields: ['Nome', 'Azienda', 'Indirizzo email', 'Cosa rallenta il lavoro?'],
+  errors: ['Inserisci il tuo nome.', 'Inserisci il nome dell’azienda.', 'Inserisci un indirizzo email valido, ad esempio nome@azienda.it.', 'Descrivi brevemente il problema.'],
+  demo: 'Demo locale. Tutti i campi sono obbligatori. Usa dati di fantasia: il sito non invia né salva nulla.',
+  send: 'Simula l’invio', success: 'Prova riuscita. Il messaggio non è stato inviato.',
+  draft: 'Bozza da sottoporre a verifica legale prima della pubblicazione.',
+  privacy: {
+    title: 'Informativa sulla privacy', description: 'Come trattiamo i dati personali e quali sono i tuoi diritti secondo il GDPR.',
+    sections: [
+      ['Chi è responsabile?', 'Untangle è titolare del trattamento. In fondo alla pagina trovi i nostri recapiti. Il modulo dimostrativo verifica i dati solo nel tuo browser.'],
+      ['Finalità e basi giuridiche', 'Se ci scrivi o ci telefoni, usiamo nome, recapiti, azienda e richiesta per risponderti. Per i preventivi richiesti da te la base giuridica è l’esecuzione di misure precontrattuali. Per le altre richieste commerciali è il nostro legittimo interesse a rispondere alla corrispondenza. Non inviare dati sensibili.'],
+      ['Conservazione e destinatari', 'Eliminiamo la corrispondenza quando non serve più a gestire la domanda, salvo obblighi contrattuali o di legge. Possono accedervi solo chi segue la richiesta e i fornitori necessari. Prima della pubblicazione verificare hosting, log del server, tempi di conservazione, responsabili ed eventuali trasferimenti fuori dal SEE con le relative garanzie.'],
+      ['I tuoi diritti', 'Puoi scriverci per chiedere accesso, rettifica, cancellazione, limitazione o, se applicabile, portabilità, oppure per opporti al trattamento. Puoi presentare reclamo all’autorità olandese Autoriteit Persoonsgegevens.'],
+    ],
+  },
+  cookies: {
+    title: 'Informativa sui cookie', description: 'Cookie, archiviazione locale e scelta della lingua sul sito di Untangle.',
+    sections: [
+      ['Nessun tracciamento', 'Il sito non imposta cookie e non usa strumenti pubblicitari o di analisi. Ospitiamo i caratteri localmente. La lingua compare nell’indirizzo della pagina, non in un cookie.'],
+      ['Se qualcosa cambierà', 'Chiederemo il consenso prima di attivare cookie non necessari. Indicheremo finalità, fornitore e durata di ciascuno e renderemo la revoca semplice quanto l’accettazione.'],
+    ],
+  },
+} satisfies typeof nl;

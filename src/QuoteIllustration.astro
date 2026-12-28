@@ -1,0 +1,57 @@
+---
+interface Props { title: string; review: string }
+const { title, review } = Astro.props;
+---
+<svg viewBox="0 0 600 404" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.1" fill="currentColor" stroke="none" opacity=".19"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V5" stroke-width="2"/>
+    </pattern>
+    <path id="loop" d="M132 199C183 200 192 269 257 268C330 267 307 148 244 147C172 146 162 237 228 241C305 246 326 113 252 103C187 94 188 206 292 206H328"/>
+  </defs>
+  <rect x="12" y="16" width="576" height="368" fill="url(#dots)" stroke="none"/>
+  <g stroke-width="4">
+    <path d="M93 79C207 79 114 273 198 302C292 335 290 172 230 175C173 178 160 316 92 328"/>
+    <use href="#loop" stroke="var(--color-paper)" stroke-width="13"/>
+    <use href="#loop"/>
+    <path d="M307 206H378" stroke="var(--color-clay)"/>
+  </g>
+  <g transform="translate(31 56) rotate(-11 48 31)">
+    <rect x="4" y="6" width="99" height="64" rx="5" fill="url(#hatch)"/>
+    <rect width="99" height="64" rx="5" fill="#fffef9"/>
+    <path d="M2 62L38 30M97 62L61 30"/>
+    <path d="M2 3L44 36Q49 40 54 36L97 3" fill="#f6dccd"/>
+  </g>
+  <g transform="translate(47 156) rotate(6 50 44)">
+    <rect x="5" y="6" width="102" height="86" rx="4" fill="url(#hatch)"/>
+    <rect width="102" height="86" rx="4" fill="#fffef9"/>
+    <path d="M1 19V4Q1 1 4 1H98Q101 1 101 4V19Z" fill="currentColor"/>
+    <path d="M1 42H101M1 64H101M32 19V86M67 19V86" stroke-width="1.6"/>
+    <path d="M39 53H60M75 75H94" stroke="var(--color-clay)" stroke-width="4"/>
+  </g>
+  <g transform="translate(26 297) rotate(-6 48 32)">
+    <path d="M4 17V60Q4 66 10 66H103Q109 66 109 60V17Z" fill="url(#hatch)"/>
+    <path d="M0 54V5Q0 0 5 0H39L50 11H94Q99 11 99 16V54Z" fill="#d2e2da"/>
+    <path d="M0 58L7 25Q8 21 12 21H104L97 58Q96 61 92 61H5Q0 61 0 58Z" fill="#fffef9"/>
+    <path d="M18 32H44M16 40H33"/>
+  </g>
+  <g transform="translate(350 73)">
+    <rect x="9" y="10" width="218" height="266" rx="12" fill="url(#hatch)"/>
+    <rect width="218" height="266" rx="12" fill="#fffef9"/>
+    <path d="M0 32V12Q0 0 12 0H206Q218 0 218 12V32Z" fill="currentColor"/>
+    <path d="M17 16h.1M28 16h.1M39 16h.1" stroke="#faf8f2" stroke-width="5"/>
+    <path d="M24 92H105M24 121H194M24 145H194M24 169H194" stroke-width="1.5" opacity=".42"/>
+    <path d="M24 108H84M24 133H107M24 157H65M162 108H194M162 133H194M162 157H194" stroke-width="4"/>
+    <path d="M138 187H194" stroke-width="6"/>
+    <rect x="20" y="211" width="178" height="36" rx="5" stroke="none" fill="#f8dfd3"/>
+    <g fill="currentColor" stroke="none" font-family="Source,sans-serif" font-weight="650">
+      <text x="21" y="70" font-size="19">{title}</text>
+      <text x="109" y="235" text-anchor="middle" font-size="18">{review}</text>
+    </g>
+    <circle cx="0" cy="133" r="8" fill="var(--color-clay)" stroke="var(--color-paper)" stroke-width="3"/>
+    <path d="M-6 -5L-19 -21M8 -12L6 -32M-15 9L-35 6" stroke="var(--color-clay)" stroke-width="3"/>
+  </g>
+</svg>

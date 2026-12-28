@@ -1,0 +1,122 @@
+---
+import { company } from '../../company';
+import nl from '../../i18n/nl';
+import en from '../../i18n/en';
+import it from '../../i18n/it';
+import Home from '../../Home.astro';
+import '../../style.css';
+
+export function getStaticPaths() {
+  return Object.entries({ nl, en, it }).flatMap(([lang, text]) =>
+    ([undefined, 'privacy', 'cookies'] as const).map(page => ({
+      params: { lang, page }, props: { text, lang, page },
+    }))
+  );
+}
+
+const { text: t, lang, page } = Astro.props;
+const legal = page && t[page];
+const { title, description } = legal || t;
+const base = import.meta.env.BASE_URL;
+const home = `${base}${lang}/`;
+const path = (code: string) => `${base}${code}/${page ? page + '/' : ''}`;
+const url = (part: string) => new URL(part, company.site);
+const languages = { nl: 'Nederlands', en: 'English', it: 'Italiano' };
+const links = Object.entries(t.nav);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{legal ? `${title} | Untangle` : title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(path(lang))} />
+    {Object.keys(languages).map(code => <link rel="alternate" hreflang={code} href={url(path(code))} />)}
+    <link rel="alternate" hreflang="x-default" href={url(path('nl'))} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}brand/apple-touch-icon.png`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(path(lang))} />
+    <meta property="og:image" content={url(`${base}brand/social.png`)} />
+  </head>
+  <body>
+    <a href="#main" class="skip">{t.skip}</a>
+    <header class="wrap flex items-center justify-between gap-4">
+      <a href={home}><img class="brand" src={`${base}brand/logo.svg`} alt="Untangle" width="710" height="202" /></a>
+      <nav class="desktop">
+        {links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}
+      </nav>
+      <div class="flex items-center gap-3">
+        <details class="dropdown">
+          <summary aria-label={`${lang.toUpperCase()} — ${t.language}`}>
+            <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.8" ry="8.5"/><path d="M2 10h16"/>
+            </svg>
+            {lang.toUpperCase()} <span aria-hidden="true">⌄</span>
+          </summary>
+          <div>
+            {Object.entries(languages).map(([code, name]) =>
+              <a lang={code} hreflang={code} href={path(code)} aria-current={code === lang ? 'page' : undefined}>{name}</a>)}
+          </div>
+        </details>
+        <details class="dropdown mobile">
+          <summary aria-label={t.menu}>
+            <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6h22M1 12h22M1 18h22"/></svg>
+          </summary>
+          <nav>{links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}</nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      {legal ? (
+        <article class="wrap py-16">
+          <h1>{legal.title}</h1>
+          <p class="my-8 font-semibold text-clay">{t.draft}</p>
+          {legal.sections.map(([heading, body]) => <section class="mb-9"><h2>{heading}</h2><p>{body}</p></section>)}
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+        </article>
+      ) : <Home t={t} />}
+    </main>
+    <footer class="wrap flex flex-wrap items-center justify-between gap-6 py-10 text-base">
+      <div>
+        <strong>© Untangle</strong> · {company.city}, {t.country}<br/>
+        KVK {company.kvk} · {t.vat} {company.vat}
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-3">
+        <a href={home + 'privacy/'}>{t.privacy.title}</a>
+        <a href={home + 'cookies/'}>{t.cookies.title}</a>
+      </div>
+    </footer>
+    <script>
+      const menus = document.querySelectorAll<HTMLDetailsElement>('header details');
+      for (const menu of menus) {
+        menu.addEventListener('focusout', event => {
+          if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false;
+        });
+      }
+      document.addEventListener('click', event => {
+        for (const menu of menus) {
+          if (event.target instanceof Element && !menu.querySelector('summary')?.contains(event.target)) menu.open = false;
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        for (const menu of menus) {
+          if (menu.open) {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        }
+      });
+      function updateLanguages() {
+        document.querySelectorAll<HTMLAnchorElement>('header a[hreflang]').forEach(link => link.hash = location.hash);
+      }
+      updateLanguages();
+      window.addEventListener('hashchange', updateLanguages);
+    </script>
+  </body>
+</html>

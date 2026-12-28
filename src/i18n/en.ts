@@ -1,0 +1,71 @@
+import type nl from './nl';
+
+export default {
+  title: 'Untangle — IT consulting, custom software and automation',
+  description: 'We help you choose and roll out tools, connect your existing systems and automate repetitive work with custom software and AI.',
+  skip: 'Skip to content', language: 'Language', menu: 'Menu', country: 'Netherlands', vat: 'VAT ID',
+  nav: { services: 'Services', example: 'Example', ways: 'Work with us', process: 'Our process', faq: 'FAQ', contact: 'Contact' },
+  eyebrow: 'IT consulting & development', headline: ['Custom software.', 'Less busywork.'],
+  intro: 'We help you choose and roll out new tools, connect the systems you already use and automate repetitive tasks with AI where it helps.',
+  slogan: 'Untangle your work.',
+  see: 'See an example', draftQuote: 'Draft quote', review: 'For review',
+  services: 'How we can help',
+  offers: [
+    ['IT consulting', 'Not sure which tool to choose?', 'We compare options with your team, try the best fit on a real task and help you make the switch.'],
+    ['Custom software', 'Working around your own systems?', 'We build internal applications and connect your existing tools. You could prepare a quote without retyping a single customer detail.'],
+    ['Automation and AI', 'Spending hours on emails and attachments?', 'We automate the repetitive steps. AI can pick out details from a document and flag what’s missing. You make the final call.'],
+  ],
+  cta: 'Tell us about your process',
+  problem: 'A customer asks for a quote by email. Their details are in your CRM, the prices in a spreadsheet. Why should you be the link between them?',
+  idea: 'AI has made it easier to build software. Knowing what to build and how to keep it safe is a different job. That’s why we start with your process, not the technology.',
+  promise: "We don't just leave you software: we leave you the ability to grow it.",
+  ways: 'How hands-on do you want to be?',
+  options: [
+    ['We build it', 'We deliver working software, source code and a clear guide. If you’d like us to maintain it too, we can.'],
+    ['We build it together', 'We work alongside your team from the first sketch to the last test. You’ll know why it works, not just how.'],
+    ['You learn to do it', 'We coach you through a real problem in your business. No generic courses, just something you can put to work straight away.'],
+  ],
+  process: 'From bottleneck to routine',
+  steps: [
+    ['Observe', 'We follow a real request through your business to see where work stalls.'],
+    ['Simplify', 'We cut duplicate steps and decide what still needs human judgement.'],
+    ['Build and test', 'We test with your team, including unusual cases, access controls and mistakes AI might make.'],
+    ['Hand over', 'We practise making changes, testing them and rolling out safe updates with you.'],
+  ],
+  example: 'From email to quote', before: 'Before', after: 'With the new tool',
+  comparison: [
+    ['You hunt through your inbox for the request and attachments.', 'The request and attachments appear together.'],
+    ['You copy customer details and look up the latest price list.', 'The software fills in known details and pulls prices from your own system.'],
+    ['You check every line and email a PDF you made by hand.', 'You see what’s missing, review the draft and decide when to send it.'],
+  ],
+  why: 'Why Untangle?',
+  reasons: ['We start with your problem, not a product.', 'You talk directly to the people doing the work.', 'The code, data and documentation belong to you.', 'Support is optional. You can take it from here.', 'If an existing product fits better, we’ll say so.'],
+  faq: [
+    ['Do we need to know what to build?', 'No. Tell us where work gets stuck. We’ll work out together whether you need new software at all.'],
+    ['Do you always use AI?', 'No. A simple rule is often better. If AI helps, we agree on what data it can use and who checks the result.'],
+    ['How much does it cost?', 'It depends on the process, integrations and how much you do yourselves. We agree on the scope and cost before we start.'],
+    ['Can we carry on without you?', 'Yes. We hand over the code and documentation and show you how to test changes. You can take over or bring in someone else.'],
+  ],
+  contact: 'Where does work get stuck?', invitation: 'One example is enough. What comes in, which tools do you open and where do you lose time? No technical brief needed.',
+  fields: ['Name', 'Company', 'Email address', 'What’s slowing you down?'],
+  errors: ['Enter your name.', 'Enter your company name.', 'Enter a valid email address, such as name@company.com.', 'Briefly describe the problem.'],
+  demo: 'Local demo. All fields are required. Use fictional details. The site sends and saves nothing.',
+  send: 'Test submission', success: 'Test successful. Your message was not sent.',
+  draft: 'Draft — requires legal review before publication.',
+  privacy: {
+    title: 'Privacy notice', description: 'How Untangle handles your data and your rights under the GDPR.',
+    sections: [
+      ['Who is responsible?', 'Untangle is the data controller. Our contact details are below. The demo form only validates entries in your browser.'],
+      ['Purpose and legal basis', 'If you email or call us directly, we use your name, contact details, company and enquiry to reply. For a quote you request, we take steps before entering a contract. For other business enquiries we rely on our legitimate interest in answering correspondence. Please do not share sensitive data.'],
+      ['Retention and sharing', 'We delete correspondence when it is no longer needed to handle your enquiry, unless a contract or legal retention duty requires otherwise. Only those handling your enquiry and necessary service providers may access it. Before launch, verify hosting, server logs, retention periods, processors and any transfers outside the EEA and related safeguards.'],
+      ['Your rights', 'Email us to request access, correction, deletion, restriction or, where applicable, portability, or to object to processing. You can complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).'],
+    ],
+  },
+  cookies: {
+    title: 'Cookie notice', description: 'Cookies, local storage and language preferences on the Untangle website.',
+    sections: [
+      ['No tracking', 'The site sets no cookies and uses no analytics or advertising tools. We host fonts locally. Your language is part of the URL, not stored in a cookie.'],
+      ['If this changes', 'We will ask for consent before setting non-essential cookies, explain the purpose, provider and lifetime of each, and make withdrawing consent as easy as giving it.'],
+    ],
+  },
+} satisfies typeof nl;

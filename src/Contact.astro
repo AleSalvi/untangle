@@ -1,0 +1,44 @@
+---
+import type nl from './i18n/nl';
+interface Props { t: typeof nl }
+const { t } = Astro.props;
+---
+<form autocomplete="off" aria-describedby="demo">
+  <p id="demo" class="text-base mb-5">{t.demo}</p>
+  {['name','organization','email','problem'].map((id,i) => (
+    <div class="mb-5">
+      <label for={id}>{t.fields[i]}</label>
+      {id === 'problem'
+        ? <textarea id={id} required rows="4" aria-describedby={`${id}-error`}></textarea>
+        : <input id={id} required type={id === 'email' ? 'email' : 'text'} autocomplete={id} aria-describedby={`${id}-error`}/>}
+      <span id={`${id}-error`} class="error" hidden>{t.errors[i]}</span>
+    </div>
+  ))}
+  <button class="button" type="submit" disabled>{t.send}<span aria-hidden="true">→</span></button>
+  <p role="status" data-message={t.success}></p>
+</form>
+<script>
+  const form = document.querySelector('form')!;
+  const status = form.querySelector<HTMLElement>('[role=status]')!;
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input,textarea');
+  function validate(field: HTMLInputElement | HTMLTextAreaElement) {
+    const invalid = !field.value.trim() || !field.validity.valid;
+    field.setAttribute('aria-invalid', String(invalid));
+    document.getElementById(`${field.id}-error`)!.hidden = !invalid;
+  }
+  for (const field of fields) {
+    field.addEventListener('input', () => {
+      status.textContent = '';
+      if (field.hasAttribute('aria-invalid')) validate(field);
+    });
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    fields.forEach(validate);
+    const first = form.querySelector<HTMLElement>('[aria-invalid=true]');
+    if (first) first.focus();
+    else status.textContent = status.dataset.message!;
+  });
+  form.noValidate = true;
+  form.querySelector('button')!.disabled = false;
+</script>
